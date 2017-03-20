@@ -232,12 +232,6 @@ Now your uCC is configured and can access uStore with the embedded uStore browse
 
 == The uCC Plug-Ins ==
 In order to keep the outline smart and because of historical reasons every plug-in has its own wiki page.
-
-==== Macro Recorder - Record and playback service requests ====
-Please [[MakroRecorder | click here]].
-
-==== Profile Editor - Editor for all Ontologies ====
-Please [[uCC Profile Editor |click here]].
-
-==== uStore ====
-Please [[uCC uStore plug in | click here]].
+* [[MakroRecorder | Macro Recorder - Record and playback service requests]]
+* [[uCC Profile Editor |Profile Editor - Editor for all Ontologies]]
+* [[uCC uStore plug in | uStore ]]
