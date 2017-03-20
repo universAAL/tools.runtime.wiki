@@ -108,31 +108,7 @@ ToDo:
 * miner changes and extensions in the views
 
 == Installation guide ==
-
 As a fully integrated plug-in the profile editor is delivered as a part of the uCC tool suite.
-
-
-== Release history ==
-
-{{ToolsReleaseTimetable}}
-
-=== Release of D3.5-D (PC based version) ===
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | Tool newly created
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| 
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| ---
-|- valign="top"
-! scope="row" | Features not yet implemented
-| 
-|}
-<br>
 
 == Developers and contact point ==
 {| border="1" cellpadding="4" 
