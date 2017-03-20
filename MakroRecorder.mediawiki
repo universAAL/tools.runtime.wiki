@@ -1,0 +1,94 @@
+{{PageNavigate
+|Project=[[Home|Tools wiki]]
+|Cr=[[MakroRecorder|Makro Recorder - Record and playback service requests]]
+|Prev=[[uCC - configuration and personalization|uCC - Configuration and Personalization Tool]]
+|Next=[[uStore|uStore - The one-stop-shop for AAL services]]
+}}
+<br/>
+__TOC__
+== Role and benefits of this tool ==
+
+The MakroRecorder alows to make simple rules out of context events and service requests without having to write any own code.
+Service requests and context events are recorded in patterns, if all context events of a active pattern are published in the the right order, the MakroRecorder calls all previously recorderd service requests.
+This makes it possible to react on specific context events, e.g. whenever the user enters the living room the TV is turned on.
+
+== Overview of functionality ==
+
+* '''Main window'''
+The main window is used to organize all saved patterns.
+
+From here you can edit, delete, activate, deactivate existing patterns or create a complete new pattern.
+
+On the left you can see a overview of all patterns and on the right some short inforamtion about the selected pattern.
+The green/grey marks at the pattern show if a pattern is active/inactive.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/MakroRecorderMain.png]]
+
+* '''Edit and create new pattern'''
+To edit a existing pattern just select a pattern in the overview of in the main window and push the edit button, or alternatively just double-click on a pattern on the list.
+
+To create new pattern click on the menu of the main window File -> new.
+
+A new window opens to edit the existing pattern or a new blank pattern.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/MakroRecorderEdit.png]]
+
+On the right the name and description can be changed and on the left are two lists with the required inputs to trigger the pattern and the outputs.
+
+The selected context events or service requests can be deleted and tested with the buttons at the inputs and outputs lists. To change the order context events or service requests just drag the item on the list and drop it at the new position.
+
+All new changes at the pattern are reverted with the reset button at the bottom.
+
+The save button saves the pattern in a XML file and closes the edit window.
+
+* '''Recording'''
+To record new service requests and context events press the start button on the bottom of the edit window.
+After the recording is started, published context events are added to the inputs list and new service requests are insterted into the outputs list.
+To stop the recording just press the same button again.
+
+* '''Playback'''
+
+To playback the recorded service requests or context events manually just select an entry in the inputs or outputs list of the edit pattern window and press the test button on the right of the inputs or outputs lists. Note that the context events won't also be republished because they are only used as trigger to start automatic playback.
+
+
+The details of a context event or a response can be viewed by doubleclicking on it in the corresponding record window.
+
+== Installation guide ==
+
+The source code is available at [http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder] within the SVN of the Tool-Project. 
+
+In the new version you don't need to modify the middleware, but you must use a middleware version above 1.2.0.
+
+== Release history ==
+
+{{ToolsReleaseTimetable}}
+
+=== Release of D3.5-D (PC based version) ===
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | Tool newly created
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| 
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| ---
+|- valign="top"
+! scope="row" | Features not yet implemented
+| 
+|}
+<br>
+== Developers and contact point ==
+{| border="1" cellpadding="4" 
+|- valign="top"
+! scope="row" | Developers
+|[http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc] (Fraunhofer IGD)
+|- valign="top"
+! scope="row" | Contact point
+|Institute: [http://www.igd.fraunhofer.de/ Fraunhofer IGD]<br>
+Department: [http://www.igd.fraunhofer.de/Institut/Abteilungen/Interaktive-Multimedia-Appliances Interaktive Multimedia Appliances]<br>
+Phone: +49 6151 155-230<br>
+Contact person: [http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc]
+|}

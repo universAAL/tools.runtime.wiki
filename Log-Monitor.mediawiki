@@ -1,0 +1,113 @@
+== Role and benefits of this tool ==
+The purpose of the Log Monitor tool is to make it possible for the developer of AAL applications to monitor important events when debugging or running an application. In particular, it will make it possible to view the messages that are exchanged on the busses of the middleware. However, all messages using the universAAL logging mechanism as defined in the container artefact of the middleware can be viewed.
+
+This tool is intended to be started as part of the universAAL runtime support platform.
+
+== Overview of functionality ==
+The Log Monitor has three views to show
+# all log messages in tabular format
+# a visualization of RDF Graphs if such a graph is contained in a message
+# information about the service bus matchmaking
+
+Currently this tool is a standalone application. It will be investigated whether and how the tool should be integrated in Eclipse, e.g. providing an additional view in the debug perspective of Eclipse.
+
+=== Log messages ===
+The main view shows all log messages that are issued using the universAAL logging mechanism. The upper part of the window shows message information in a tabular format, i.e.:
+* the time of the message
+* the logging level, one of ''trace'', ''debug'', ''info'', ''warn'', or ''error''
+* the module (in OSGi: the bundle) that issued the message
+* the Java package name
+* the Java class name
+* the Java method name
+* short version of the message
+When an entry of this table is selected, the message is shown in the lower part of the window.
+
+The following screenshot shows an example of this view.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_LogMonitor_LogMessages.png|900px]]
+
+=== RDF Graph Visualization ===
+According to the Design Decisions of the middleware and, especially, the Basic Data Representation Model, all messages exchanged over the buses are modeled in RDF/OWL. Thus, most information in the universAAL platform is represented in a data structure of classes derived from Resource. The visualisation should help developers to easily understand the structure of that data. The following Figure shows a screenshot of this visualization. At the left side of the window, the messages are added as they arrive with the time of the log entry occurrence, the name of the class and the method that has issued the log entry, and the actual message. Additionally, the Log Monitor tries to give a short interpretation of the RDF message for some well-known resources, e.g. a ServiceRequest for calling a service that implements the controlledLamps method of the Lighting ontology (the first line in the Figure)
+
+At the right side of the window, the RDF graph is shown with:
+* resources with java class name (bold) and URI
+* green boxes for types
+* yellow boxes for literals
+* properties are sorted alphabetically, only type properties are always at the beginning
+
+When clicking on a Resource, the Resource and all of its properties are shown in bold. Right-Click allows saving all graphs as .png-files. This functionality provides short names for the individual files (the time and the top resource, e.g, “2011-5-16 15-6-7.527_ServiceRealization.png”) and a text file with additional information according to the entries shown in the table on the left side of the window.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_RDFVis_Screenshot.png|900px]]
+
+=== Service Bus Matchmaking ===
+Since the service matchmaking is done completely by the service bus it is sometimes not obvious why a certain service request does not match. Therefore, some trace log messages have been added to the service bus that are evaluated and shown by Log Monitor. The following screenshot shows an example of this view. On the left side, all service requests are listed together with the overall result of the matchmaking. On the right side, detailled information are given for a certain service request.
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_LogMonitor_ServiceMatchmaking.png|900px]]
+
+The results of the matchmaking process starts with the overall result and a short overview in tabular format. This table lists all registered service profiles that have been considered in the matchmaking process and lists (1) the result of matching the service request with this service profile, (2) if the matching was not successfull, the reason why the request does not match the profile (one of ''input'', ''output'', ''effect''), and (3) the URI of the profile.
+
+Each of these rows in the table is described in more detail in the lower section. Again, there is the result (as graphical icon) and the reason as in the overview on the top. If the profile does not match the request, it is followed by an error number with a short reason followed by a detailled reason.
+
+Each of the elements, the service request as well as the individual service profiles, can show additional information in form of serialization (as turtle) or as an abstract view. The abstract view for the ''getLampInfo'' service profile is shown below as example:
+
+ '''Service profile''': http://ontology.igd.fhg.de/LightingServer.owl#getLampInfo
+ 
+ '''Service ontology class hierarchy:''' 
+        http://ontology.universaal.org/Lighting.owl#Lighting 
+        http://ontology.igd.fhg.de/LightingServer.owl#LightingService 
+ 
+ '''Inputs:'''
+ input: 
+        URI:                  http://ontology.igd.fhg.de/LightingServer.owl#lampURI 
+        type:                 http://ontology.universaal.org/Lighting.owl#LightSource 
+        exact cardinality:    1 
+ 
+ '''Effects:''' ''no effects defined''
+ 
+ '''Outputs:'''
+ output: 
+        parameter binding:      http://ontology.igd.fhg.de/LightingServer.owl#brightness 
+        at the property path:   http://ontology.universaal.org/Lighting.owl#controls
+                                http://ontology.universaal.org/Lighting.owl#srcBrightness 
+ 
+ output: 
+        parameter binding:      http://ontology.igd.fhg.de/LightingServer.owl#location 
+        at the property path:   http://ontology.universaal.org/Lighting.owl#controls
+                                http://ontology.universAAL.org/uAAL.owl#hasLocation 
+
+The service of type '''LightingService''' is a subclass of the service type '''Lighting'''. As input parameter, it needs exactly one ('''exact cardinality''') instance of '''LightSource'''. It does not define any effects, but there are two outputs defined:
+# at the property path #controls, #srcBrightness
+# at the property path #controls, #hasLocation
+Therefore, this service provides the ''brightness'' and the ''location'' of a given ''light source''.
+
+This additional information is available on demand by selecting one of the links, as shown in blue in the screenshot (to show or hide the information). All details can be shown/hidden by selecting the appropriate link directly below the overview table. The content of the results as shown in the right part of the window can be copied to the clipboard in HTML format and pasted in an external document editor. This way, it can be stored or shared with other developers.
+
+== Installation guide ==
+
+=== Prerequisites and dependencies ===
+This tool is part of the runtime support platform, so it depends on the universAAL middleware.
+
+=== Tool installation procedure ===
+The tool is available in GIT and will be deployed on the universAAL Maven repository. To execute the LogMonitor, add the bundle to the Run Configuration in Eclipse (org.universAAL.tools/tools.log_mon). Without Eclipse, just start the bundle like the other universAAL bundles.
+
+== Known remaining limitations and problems ==
+* Saving always saves all images and saving is very time-consuming
+* Currently, not all information about the service bus matchmaking is available, this depends very much on the log messages issued by the service bus and needs to be synchronized
+* Service Matchmaking view: does not show basic matchmaking of OWL constructs
+Features not implemented
+* RDF Vis: Interpretation of more well-known resources - no demand.
+* Log message view: Sorting of messages - low priority
+* Log message view: Filtering of messages - low priority
+* New views for showing matchmaking in Context Bus and UI Bus - significant effort required.
+
+== Developers and contact point ==
+{|
+! valign="top" | Developers
+|[http://forge.universaal.org/gf/user/carsten/ Carsten Stockl&ouml;w] (Fraunhofer IGD)
+|-
+! valign="top" | Contact point
+|Institute: [http://www.igd.fraunhofer.de/ Fraunhofer IGD]<br>
+Department: [http://www.igd.fraunhofer.de/Institut/Abteilungen/Interaktive-Multimedia-Appliances Interaktive Multimedia Appliances]<br>
+Phone: +49 6151 155-230<br>
+Contact person: [http://forge.universaal.org/gf/user/carsten/ Carsten Stockl&ouml;w]
+|}

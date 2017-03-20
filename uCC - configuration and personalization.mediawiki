@@ -1,0 +1,358 @@
+{{PageNavigate
+|Project=[[Home|Tools wiki]]
+|Cr=[[UCC - configuration and personalization|universAAL control center - configuration and personalization]]
+|Prev=[[OWL2Java Transformation Tool|OWL2Java Transformation Tool]]
+|Next=[[MakroRecorder|MakroRecorder Recording Tool]]
+}}
+<br/>
+__TOC__
+== Role and benefits of this tool ==
+
+* '''Why use this tool?'''
+This tool suite (called universAAL Control Center (uCC)) supports an easy integration of uAAL services provided by the uStore into the AAL space and its different nodes. The integration support is split into three parts: installation, customization and maintenance.
+
+* '''Benefit compared to absence of tool'''
+The most important point is, that the uCC reduces the time and the complexity of the integration process for new uAAL services. By using uCC every AAL service integration step is assisted. <br>
+- Easy installation, customization (configuration, personalization) and maintenance of AAL services and its parts. Also, all functionalities are available remotely. <br>
+- Easy extensible to own needs be plugins <br>
+- Supports developers in pre-integration process
+<br>
+* '''Stakeholders addressed'''
+This tool focuses on deployers (case manager, technician) and partly the end user. Developers of services and platform components can also use this tool suit mainly for testing purposes.
+
+* '''Describe whether the use of the tool is mandatory, and if there is an alternative describe benefit compared to the alternative way'''
+It is not mandatory, but recommended. The uCC should be delivered with universAAL middleware.
+
+== Overview of uCC ==
+
+The uCC was designed, developed and evaluated in four iterations according the reference model and architecture. On the concrete architecture level three versions were developed in this project: 
+
+{| border="1" cellpadding="4" 
+|-
+| Version
+| Link to Page 
+| Aligned to Iteration No. from RM
+|- 
+| Android
+| [http://forge.universaal.org/wiki/UCC_Android click here]
+| 1
+|-
+| Jambi
+| [http://forge.universaal.org/wiki/UCC_Jambi click here]
+| 2
+|-
+| Extended Jambi
+| [http://forge.universaal.org/wiki/UCC_Jambi click here]
+| 3
+|-
+| Vaadin
+| this page
+| 4
+|}
+
+This page focuses on the latest version of the uCC and its functionality. It mainly documents the technical background of the implementation for developers and usage for the tool suite for deployers.
+Before going deeper into these topics let’s briefly introduce the core components for the AAL service integration are:
+* Installation
+* Customization
+** Configuration
+** Personalisation
+* Un-installation
+
+Besides, the uCC implements:
+* A remote deployment access
+* Direct uStore integration
+* System overview information
+* Access control 
+
+Also, the uCC is easily extendable by plug-ins. This is a list of plug-ins that are fully integrated at the moment:
+* [http://forge.universaal.org/wiki/MakroRecorder Macro Recorder].
+* [http://forge.universaal.org/wiki/Profile_Editor Profile Editor].
+* [http://forge.universaal.org/wiki/uStore_plug-in uStore].
+
+Detailed information about these components can be found in part 1 of deliverable 3.5D.
+Also, you can get a first impression about the abilities and the usage of the uCC from the following gallery:
+
+
+== Deployer guide ==
+
+This section gives an overview about the basic installation of the uCC on top of the middleware and afterwards shows how to use it.
+
+=== Installation guide ===
+
+For running the uCC you have to install first of all the middleware, like it is described in [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block Middleware2.0]. You also have to install the universAAL ontologies. For this you have to download the ontologies from the [http://forge.universaal.org/gf/project/ontologies/scmsvn/ SVN] and build them to your local .m2 repository. To do this open your console
+and change with the <code>cd</code> command to the directory where you have your parent pom of your ontology projects (see below):
+
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/ontology.png]]</center>
+
+
+and than type in <code>mvn install -DskipTests</code>. Now your ontologies should build to your local maven repository. How to invoke the command see the screenshot below:
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/mvn.png]]</center>
+
+The last thing to install on your .m2 repository is the uCC, like described the steps before. 
+
+* SVN checkout of [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC uCC]
+
+* <code>mvn install -DskipTests</code> to uCC parent pom
+
+The next step is, to download the karaf distribution according to your operating system. There are two distributions, one for Windows OS and one for Linux OS. You can find the distributions under [http://forge.universaal.org/gf/project/support/scmsvn/trunk/karaf.distros Karaf Distributions].  After you have downloaded and unpacked the distribution on your device you have to copy also the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC/uccDB uccDB] directory with its xml files into the karaf folder. 
+
+Now it is time to start the uCC. To do this, you can open your karaf folder and go to the '''bin''' directory. There you have to click the karaf.bat to start the karaf console. The console should look like this (See screen below):
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/karaf_console.png|600px]]</center>
+
+You are now just two steps away from running uCC. Type into console:
+
+* <code>features:install profilingserver</code> and press <Enter-Button>
+
+* <code>features:install uCC</code> and press <Enter-Button>
+
+Note: Please keep the order of the installation commands, because the profiling server together with the middleware has to be installed before the uCC.
+
+The features will be installed now. Until this happens you have to wait a while. First starts the middleware, than the profilingserver and last but not least the uCC. The installation of the features is -depending on your system- a more or less lasting task. Your console should at least look like this:
+
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/successConsole.png|600px]]</center>
+
+
+Finally you can open your browser, which supports html5 and type into the url field: [http://localhost:8080/ucc http://localhost:8080/ucc]. If everything was successfully done, you should see the next screen on your browser:
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/ucc.png|600px]]</center>
+
+Congratulation, you have done it! :) Now you can create a account and login to uCC.
+
+=== How to use the uCC ===
+
+==== video ====
+
+[http://youtu.be/iuGOHVtk2hI] [http://youtu.be/jO7ztmHbjI0] [http://youtu.be/SfhxvQ9KS7U]
+
+The videos above are showing:
+* the login into uCC (Video 1),
+* setting of preferences (Video 2) 
+* the local installation process, after you have downloaded a AAL service from the uStore  (Video 3).
+
+==== picture based walk though  ====
+As an deployer you login the uCC.
+
+To create a account you only need to click the "Create Account"-button next to the "SignIn"-button. The view below opens:
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/createAccount.png|600px]]</center>
+
+You have now the possibility to login in into uCC.
+
+Now the deployer can open the main menu in the top left corner and choose to purchase a service from the ustore or install a local downloaded AAL service from uStore.
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/toolswin.png|600px]]</center>
+
+The deployer can choose for the local installation the AAL service with the help of a file explorer (see screen below):
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/filechooser.png|600px]]</center>
+
+Now the installation process begins. In the next screen you can see the license agreement, which has to be accepted for the installation of a AAL service.
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/localinstall.png|600px]]</center>
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/License_sreen.png|600px]]</center>
+
+The installation steps follow after the chosen service is downloaded.
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config2.png|600px]]</center>
+
+As an deployer you open the configurator. Then you need to choose the universAAL use case which you want to configure. After this you will see a screen with information about the configuration of the use case and all configuration instances. Now you are able to create a new configuration instance, to edit one or to delete. If you create a new or edit one a new window will open and show you the configuration options. At least you need to fill in the ones with a red star, the other ones are optional. If you finished the process of editing the configuration options, click the save button or press ctrl-s. Now a new window appears which ask you for more information about how to save the configuration instance.
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config3.png|600px]]</center>
+
+Enter an unique id or an id of a configuration instance which should be replaced and check whether this is a primary or fallback configuration. Then save the configuration instance and close the window.
+Now you have finished the configuration process, the use case will use the first primary configuration which it could find, but this configuration instance selection could be changed in the future.
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config4.png|600px]]</center>
+
+== Developer guide ==
+
+The developer guide gives a short overview about the usage of the uCC in eclipse and how to extend it.
+
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/uCC_Class_Model.png|600px|uCC: UML overview]]</center>
+
+=== Installation guide ===
+
+This is a general installation guide with MW 2.0 and Karaf 2.2.9
+
+First of all, you have to install the Middleware 2.0 and Karaf like it is described in [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block MW2.0_Building_Block].
+You have also to install the Karaf OSGI Container, which you can find [http://forge.universaal.org/gf/project/support/scmsvn/trunk/karaf.distros here]. Actually the uCC runs with Karaf version 2.2.9. But in later iterations it will be run with a newer version of Karaf (e.g. Karaf 3.0.0 RC1). It is supposed that you have installed Maven, Eclipse IDE and Java JDK 1.5 or newer on your system.
+
+Download the zip or tar.gz (dependant on your OS) package and unzip it to your local device. After you have unzipped your karaf folder, you can go into the karaf directory to bin folder and click the karaf.bat.
+Now the karaf OSGI Container is installed on your system. In the karaf folder you can see some directories:
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/karaf_dir_content.png|600px]]</center>
+
+For the moment you do not need to know, what the directories are for, but further below some directories will shortly mentioned.
+
+After the successfully installation of Middleware and Karaf on your system, you have to create a new workspace in Eclipse IDE. Import the downloaded ucc bundles from SVN into your workspace. After that, you have to make a “Maven install” with all bundles within your Eclipse workspace, to install them into your local Maven repository.
+
+Note: You have also the possibility to install the uCC bundles without Eclipse in your local Mavenrepository. To do this, you have to execute the mvn install command for the poms of the uCC bundles. For further information refer to http://maven.apache.org/guides/getting-started/index.html
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/maveninstall.png|600px]]</center>
+
+If all bundles are successfully installed into Maven repository, you can switch to the karaf root directory.
+
+In etc directory you can make some configurations for the middleware, like it is described in [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block MW2.0_Building_Block MW2.0_Building_Block].
+In data/cache directory the karaf framework caches the bundles, which you start when running karaf. You can find there the cached bundles, which you should delete before restarting the karaf framework. 
+
+Finally we are prepared to start the uCC.
+
+Go to karaf/bin directory and click the karaf.bat to start karaf. You should see now a opening console, which looks like the screenshot above on this site:
+
+Now you have to type in the following command: <code>features:install profilingserver</code>.
+
+Press enter.
+
+After that insert the command: <code>features:install uCC</code>.
+
+Press enter again.
+
+Now be a little patient and wait till the on this side already shown console output appears.
+
+Now you can open a browser of your choice (which supports html5) and type in the url: http://localhost:8080/ucc. 
+
+Finally the mentioned blue screen with a login field should appear in your browser.
+
+Congratulations, you have installed uCC successfully :)
+
+To login as a administrator you have to type in:
+
+* username: admin
+* password: uAAL
+
+This is the default created admin user, which you can later change in uCC through the Preferences window.
+
+Now you are signed in and should configure the uCC, what will be described below.
+
+
+
+'''Configuration of uCC'''
+
+Click the button with the manikin (on the upper right side) to set information for ustore access. The preferences window, which we mentioned above opens. You can also select there your preferred language. There are actually two languages supported: German and English. Shown in the next screenshot.
+
+
+<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/configView.png|600px]]</center>
+
+
+After you have inserted your data into the textfields and have selected your language you can save it by pressing the Save Button on the lower right side. To close this panel you can press the little x on the upper right corner, but it automatically closes after pressing the save button. The values you inserted will be saved in a local database and are available on every use of uCC.
+Now your uCC is configured and can access uStore with the embedded uStore browser and install AAL services from there.
+
+== The uCC Plug-Ins ==
+
+In order to keep the outline smart and because of historical reasons every plug-in has its own wiki page.
+
+==== Macro Recorder - Record and playback service requests ====
+
+Please [http://forge.universaal.org/wiki/MakroRecorder click here].
+
+==== Profile Editor - Editor for all Ontologies ====
+
+Please [http://forge.universaal.org/wiki/Profile_Editor click here].
+
+==== uStore ====
+
+Please [http://forge.universaal.org/wiki/uStore_plug-in click here].
+
+
+
+== Release history ==
+
+{{ToolsReleaseTimetable}}
+
+=== Release for D3.5-A (Android version) ===
+
+For more information see: [http://forge.universaal.org/wiki/UCC_Android]
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | basic installation and configuration step
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| This is the first Android based release, and thus no limitations and problems from previous releases are addressed.
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| Add description here
+|- valign="top"
+! scope="row" | Features not yet implemented
+| In Part I of the deliverable the roadmap for the uCC is describe.
+|}
+
+=== Release for D3.5-B (PC based version) ===
+
+For more information see: [http://forge.universaal.org/wiki/UCC_Jambi]
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | install, configuration, uninstall, system status, browse uStore
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| This is the first windows based release, and thus no limitations and problems from previous releases are addressed.
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| browse uStore has problems with java script
+|- valign="top"
+! scope="row" | Features not yet implemented
+| In Part I of the deliverable the roadmap for the uCC is describe.
+|}
+
+=== Release for D3.5-C (PC based version) ===
+
+For more information see: [http://forge.universaal.org/wiki/UCC_Jambi]
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | UI Bus connected; plug-in concept finalized; first API between uCC and Deploy Manager
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| uStore java script problems solved
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| ---
+|- valign="top"
+! scope="row" | Features not yet implemented
+| Hardware and human resources integration support
+|}
+
+=== Plans for Release D3.5-D (PC based version) ===
+
+This is the current version presented on this page.
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | finalize App Configuration, integrate Log Viewer plug-in, integrate profile editor plug-in, finalize API between uCC and Deploy Manager
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| ---
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| ---
+|- valign="top"
+! scope="row" | Features not yet implemented
+| Hardware and human resources integration support
+|}
+<br>
+== Developers and contact point ==
+{| border="1" cellpadding="4" 
+|- valign="top"
+! scope="row" | Developers
+|[http://forge.universaal.org/gf/user/tom/ Tom Zentek] (FZI)
+[http://forge.universaal.org/gf/user/nirpsi Nicole Merkle] (FZI)<br>
+[http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc] (Fraunhofer IGD)<br>
+[http://forge.universaal.org/gf/user/shanshan/ Shanshan Jiang] (SINTEF)
+|- valign="top"
+! scope="row" | Contact point
+|Institute: [http://www.fzi.de FZI Forschungszentrum Informatik an der Universität Karlsruhe]<br>
+Department: [http://www.fzi.de/wir-ueber-uns/organisation/forschungsbereiche/ipe/ IPE Information Process Engineering]<br>
+Phone: +49 721 9654-878<br>
+Contact person: [http://forge.universaal.org/gf/user/tom/ Tom Zentek]
+|}

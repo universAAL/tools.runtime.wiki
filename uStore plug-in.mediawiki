@@ -1,0 +1,63 @@
+{{PageNavigate
+|Project=[[Home|Tools wiki]]
+|Cr=[[UStore plug-in|uStore plug-in]]
+|Prev=[[uCC - configuration and personalization|uCC - Configuration and Personalization Tool]]
+|Next=[[uStore|uStore - The one-stop-shop for AAL services]]
+}}
+<br/>
+__TOC__
+== Role and benefits of this tool ==
+This tool helps the deployer to purchase and start the integration of an AAL service. It is a plug-in component delivered within the uCC.
+
+== Overview of functionality ==
+This plug-in component can present the uStore to the deployer be a build-in browser or by a special view (XML/ API based).
+
+The following gallery gives an impression of its look and feel:
+
+ <gallery>
+ https://raw.githubusercontent.com/wiki/universAAL/tools/Screenshot_ucc.png|build-in browser.
+ https://raw.githubusercontent.com/wiki/universAAL/tools/Promo_mainview_2.png|special API based view.
+ https://raw.githubusercontent.com/wiki/universAAL/tools/Promo_popup_view.png|special API based view - one service.
+ </gallery>
+
+
+== Installation guide ==
+
+As a fully integrated component the uStore plug-in is delivered as a part of the uCC tool suite.
+
+
+== Release history ==
+
+{{ToolsReleaseTimetable}}
+
+=== Release of D3.5-D (PC based version) ===
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | Tool newly created
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| 
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| ---
+|- valign="top"
+! scope="row" | Features not yet implemented
+| 
+|}
+<br>
+
+== Developers and contact point ==
+{| border="1" cellpadding="4" 
+|- valign="top"
+! scope="row" | Developers
+|[http://forge.universaal.org/gf/user/tom/ Tom Zentek] (FZI)
+[http://forge.universaal.org/gf/user/nirpsi Nicole Merkle] (FZI)<br>
+|- valign="top"
+! scope="row" | Contact point
+|Institute: [http://www.fzi.de FZI Forschungszentrum Informatik an der Universität Karlsruhe]<br>
+Department: [http://www.fzi.de/wir-ueber-uns/organisation/forschungsbereiche/ipe/ IPE Information Process Engineering]<br>
+Phone: +49 721 9654-878<br>
+Contact person: [http://forge.universaal.org/gf/user/tom/ Tom Zentek]
+|}

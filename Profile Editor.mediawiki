@@ -1,0 +1,149 @@
+{{PageNavigate
+|Project=[[Home|Tools wiki]]
+|Cr=[[Profile Editor|Profile Editor - Editor for all Ontologies]]
+|Prev=[[uCC - configuration and personalization|uCC - Configuration and Personalization Tool]]
+|Next=[[uStore|uStore - The one-stop-shop for AAL services]]
+}}
+<br/>
+__TOC__
+== Role and benefits of this tool ==
+
+The Profile Editor is one of the additional tools supporting the deployer in his work. With it he can easily access the database (CHE) and create, edit or delete instances of the profile ontology. For a better usability the Profile Editor has three views:
+* User Profile
+* Space Profile
+* Service Profile
+
+== Overview of functionality ==
+
+The following gallery gives an impression of its look and feel:
+
+ <gallery>
+ https://raw.githubusercontent.com/wiki/universAAL/tools/AddNewHardware.JPG|Add new hardware to the CHE.
+ https://raw.githubusercontent.com/wiki/universAAL/tools/OverviewHardware.JPG|Brows, edit and delete hardware from the CHE.
+ https://raw.githubusercontent.com/wiki/universAAL/tools/AddNewPerson.JPG|Add new persons to the CHE.
+ https://raw.githubusercontent.com/wiki/universAAL/tools/OverviewPersons.JPG|Brows, edit and delete persons from the CHE.
+ </gallery>
+
+[[https://raw.githubusercontent.com/wiki/universAAL/tools/OntologyUML.jpg|right|thumb|400px|Current ontology model UML diagram]]
+
+
+The view is directly generated and based on the ontology model. Every profile has at least one ontology object that is represented by the class OntologyInstance. Every Instance could have several SubProfiles. Each SubProfile contains elemental data types that are represented by the SimpleObject class. Possible data types are listed below with their representation in the GUI:
+* SubProfile: tabs
+* SimpleObject: a arbitrary field in a SubProfile
+* String: text field
+* Integer: text field with integer number
+* Double: text field with float number
+* Calendar: datum field
+* Boalean: checkbox
+* Collections (values with the same data type): list
+* Enum: drop down
+For a structure of the ontology model see the figure on the right. It is based on the ontology (ont.profile) described here: [http://forge.universaal.org/wiki/ontologies:Home].
+
+==Developers View to the Profile Editors==
+If a developer wants to use his own ontology for example for the profile of a user, he has first to support or generate instances of the user ontology. The ontologies in universAAL are very generic, so the developer has a great degree of freedom to generate his instances. The following example shows how to generate a user instance for the aal space.
+
+<code>
+//The url of the given user domain. Has to be used for all user instances in the userspace.
+
+public static final String USER_SPACE = "urn:org.universAAL.aal_space:user_env#";
+
+
+User tec = new User(USER_SPACE + "Technician");
+
+tec.setProperty(USER_SPACE + "username", "");
+
+tec.setProperty(USER_SPACE + "password", "");
+
+tec.setProperty(USER_SPACE + "userRole", "TECHNICIAN");
+</code>
+
+
+In this way the developer can create first a User and set arbitrary properties for the user instance. In the example before we can see, that the created user has a explicite id, which is made up of the userspace and a unique name. '''Note:''' The unique name has to be made up with alphanumeric signs and must not contains spaces or additionl characters. The CHe can not handle such additional characters. If you want to seperate words, you have to use underscores (e.g. Dagobert_Duck instead Dagobert Duck). In the next step, the user gets some properties, like username, password and userrole. Generally there is also the possibility to define SubProfiles of a user, but currently, the SubProfile instantiation does not work. But if it should work, then the instantiation looks like in the following example.
+
+
+<code>
+UserProfile up = new UserProfile(USER_SPACE+"UserProfile");
+
+tec.setProfile(up);
+
+SubProfile sub = new SubProfile(USER_SPACE+"Subprofile");
+
+sub.setProperty(USER_SPACE+"age");
+
+sub.setProperty(USER_SPACE+"weight");
+
+tec.getUserProfile().setSubProfile(sub);
+</code>
+
+
+Then he has to store this generated instances with the help of the ucc.profile.agent to the Context History Entrepot (CHE). Now the user instances are available in the aal space of the enduser. The following example shows, how to use the ucc.profile.agent:
+
+
+<code>
+ServiceReference sr = context.getServiceReference(ProfileAgent.class.getName());
+            
+ProfileAgent pAgent = (ProfileAgent) context.getService(sr);
+
+
+//Adding the user to CHE
+
+pAgent.addUser(tec);
+
+
+//Retrieving a user from CHE
+
+User user = pAgent.getUser(USER_SPACE+"Technician");
+
+
+//Get all user in aal space
+
+List<User> users = pAgent.getAllUsers();
+
+</code>
+
+
+
+ToDo:
+* exchange data storage from the XML based to CHE
+* miner changes and extensions in the views
+
+== Installation guide ==
+
+As a fully integrated plug-in the profile editor is delivered as a part of the uCC tool suite.
+
+
+== Release history ==
+
+{{ToolsReleaseTimetable}}
+
+=== Release of D3.5-D (PC based version) ===
+
+{| border="1" cellpadding="2" 
+|- valign="top"
+! scope="row" width="30%" | New features implemented
+| width="70%" | Tool newly created
+|- valign="top"
+! scope="row" | Limitations and problems fixed
+| 
+|- valign="top"
+! scope="row" | Known remaining limitations and problems
+| ---
+|- valign="top"
+! scope="row" | Features not yet implemented
+| 
+|}
+<br>
+
+== Developers and contact point ==
+{| border="1" cellpadding="4" 
+|- valign="top"
+! scope="row" | Developers
+|[http://forge.universaal.org/gf/user/tom/ Tom Zentek] (FZI)
+[http://forge.universaal.org/gf/user/nirpsi Nicole Merkle] (FZI)<br>
+|- valign="top"
+! scope="row" | Contact point
+|Institute: [http://www.fzi.de FZI Forschungszentrum Informatik an der Universität Karlsruhe]<br>
+Department: [http://www.fzi.de/wir-ueber-uns/organisation/forschungsbereiche/ipe/ IPE Information Process Engineering]<br>
+Phone: +49 721 9654-878<br>
+Contact person: [http://forge.universaal.org/gf/user/tom/ Tom Zentek]
+|}
