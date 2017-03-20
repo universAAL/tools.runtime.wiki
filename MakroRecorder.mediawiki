@@ -43,11 +43,4 @@ To stop the recording just press the same button again.
 
 To playback the recorded service requests or context events manually just select an entry in the inputs or outputs list of the edit pattern window and press the test button on the right of the inputs or outputs lists. Note that the context events won't also be republished because they are only used as trigger to start automatic playback.
 
-
 The details of a context event or a response can be viewed by doubleclicking on it in the corresponding record window.
-
-== Installation guide ==
-
-The source code is available at [http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder] within the SVN of the Tool-Project. 
-
-In the new version you don't need to modify the middleware, but you must use a middleware version above 1.2.0.
