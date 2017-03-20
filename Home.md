@@ -4,7 +4,7 @@ The runtime tools need to run with the runtime platform (e.g. in the same OSGi C
 
 Tools ready for use:
 * [[Log Monitor]]
-* [[SQARQL Tester | sparql-tester]]
+* [[SQARQL Tester]]
 
 Tools currently not available:
 * [[universAAL control Center | uCC]]
