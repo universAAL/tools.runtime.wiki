@@ -1,10 +1,3 @@
-{{PageNavigate
-|Project=[[Home|Tools wiki]]
-|Cr=[[UCC - configuration and personalization|universAAL control center - configuration and personalization]]
-|Prev=[[OWL2Java Transformation Tool|OWL2Java Transformation Tool]]
-|Next=[[MakroRecorder|MakroRecorder Recording Tool]]
-}}
-<br/>
 __TOC__
 == Role and benefits of this tool ==
 
@@ -64,21 +57,15 @@ Besides, the uCC implements:
 * System overview information
 * Access control 
 
-Also, the uCC is easily extendable by plug-ins. This is a list of plug-ins that are fully integrated at the moment:
-* [http://forge.universaal.org/wiki/MakroRecorder Macro Recorder].
-* [http://forge.universaal.org/wiki/Profile_Editor Profile Editor].
-* [http://forge.universaal.org/wiki/uStore_plug-in uStore].
+Also, the uCC is easily extendable by plug-ins.
 
 Detailed information about these components can be found in part 1 of deliverable 3.5D.
 Also, you can get a first impression about the abilities and the usage of the uCC from the following gallery:
 
-
 == Deployer guide ==
-
 This section gives an overview about the basic installation of the uCC on top of the middleware and afterwards shows how to use it.
 
 === Installation guide ===
-
 For running the uCC you have to install first of all the middleware, like it is described in [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block Middleware2.0]. You also have to install the universAAL ontologies. For this you have to download the ontologies from the [http://forge.universaal.org/gf/project/ontologies/scmsvn/ SVN] and build them to your local .m2 repository. To do this open your console
 and change with the <code>cd</code> command to the directory where you have your parent pom of your ontology projects (see below):
 
@@ -244,115 +231,13 @@ After you have inserted your data into the textfields and have selected your lan
 Now your uCC is configured and can access uStore with the embedded uStore browser and install AAL services from there.
 
 == The uCC Plug-Ins ==
-
 In order to keep the outline smart and because of historical reasons every plug-in has its own wiki page.
 
 ==== Macro Recorder - Record and playback service requests ====
-
-Please [http://forge.universaal.org/wiki/MakroRecorder click here].
+Please [[MakroRecorder | click here]].
 
 ==== Profile Editor - Editor for all Ontologies ====
-
-Please [http://forge.universaal.org/wiki/Profile_Editor click here].
+Please [[uCC Profile Editor |click here]].
 
 ==== uStore ====
-
-Please [http://forge.universaal.org/wiki/uStore_plug-in click here].
-
-
-
-== Release history ==
-
-{{ToolsReleaseTimetable}}
-
-=== Release for D3.5-A (Android version) ===
-
-For more information see: [http://forge.universaal.org/wiki/UCC_Android]
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | basic installation and configuration step
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| This is the first Android based release, and thus no limitations and problems from previous releases are addressed.
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| Add description here
-|- valign="top"
-! scope="row" | Features not yet implemented
-| In Part I of the deliverable the roadmap for the uCC is describe.
-|}
-
-=== Release for D3.5-B (PC based version) ===
-
-For more information see: [http://forge.universaal.org/wiki/UCC_Jambi]
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | install, configuration, uninstall, system status, browse uStore
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| This is the first windows based release, and thus no limitations and problems from previous releases are addressed.
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| browse uStore has problems with java script
-|- valign="top"
-! scope="row" | Features not yet implemented
-| In Part I of the deliverable the roadmap for the uCC is describe.
-|}
-
-=== Release for D3.5-C (PC based version) ===
-
-For more information see: [http://forge.universaal.org/wiki/UCC_Jambi]
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | UI Bus connected; plug-in concept finalized; first API between uCC and Deploy Manager
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| uStore java script problems solved
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| ---
-|- valign="top"
-! scope="row" | Features not yet implemented
-| Hardware and human resources integration support
-|}
-
-=== Plans for Release D3.5-D (PC based version) ===
-
-This is the current version presented on this page.
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | finalize App Configuration, integrate Log Viewer plug-in, integrate profile editor plug-in, finalize API between uCC and Deploy Manager
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| ---
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| ---
-|- valign="top"
-! scope="row" | Features not yet implemented
-| Hardware and human resources integration support
-|}
-<br>
-== Developers and contact point ==
-{| border="1" cellpadding="4" 
-|- valign="top"
-! scope="row" | Developers
-|[http://forge.universaal.org/gf/user/tom/ Tom Zentek] (FZI)
-[http://forge.universaal.org/gf/user/nirpsi Nicole Merkle] (FZI)<br>
-[http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc] (Fraunhofer IGD)<br>
-[http://forge.universaal.org/gf/user/shanshan/ Shanshan Jiang] (SINTEF)
-|- valign="top"
-! scope="row" | Contact point
-|Institute: [http://www.fzi.de FZI Forschungszentrum Informatik an der Universität Karlsruhe]<br>
-Department: [http://www.fzi.de/wir-ueber-uns/organisation/forschungsbereiche/ipe/ IPE Information Process Engineering]<br>
-Phone: +49 721 9654-878<br>
-Contact person: [http://forge.universaal.org/gf/user/tom/ Tom Zentek]
-|}
+Please [[uCC uStore plug in | click here]].
