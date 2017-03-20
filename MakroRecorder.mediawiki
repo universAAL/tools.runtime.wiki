@@ -58,37 +58,3 @@ The details of a context event or a response can be viewed by doubleclicking on 
 The source code is available at [http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder http://forge.universaal.org/svn/uaaltools/trunk/makrorecorder] within the SVN of the Tool-Project. 
 
 In the new version you don't need to modify the middleware, but you must use a middleware version above 1.2.0.
-
-== Release history ==
-
-{{ToolsReleaseTimetable}}
-
-=== Release of D3.5-D (PC based version) ===
-
-{| border="1" cellpadding="2" 
-|- valign="top"
-! scope="row" width="30%" | New features implemented
-| width="70%" | Tool newly created
-|- valign="top"
-! scope="row" | Limitations and problems fixed
-| 
-|- valign="top"
-! scope="row" | Known remaining limitations and problems
-| ---
-|- valign="top"
-! scope="row" | Features not yet implemented
-| 
-|}
-<br>
-== Developers and contact point ==
-{| border="1" cellpadding="4" 
-|- valign="top"
-! scope="row" | Developers
-|[http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc] (Fraunhofer IGD)
-|- valign="top"
-! scope="row" | Contact point
-|Institute: [http://www.igd.fraunhofer.de/ Fraunhofer IGD]<br>
-Department: [http://www.igd.fraunhofer.de/Institut/Abteilungen/Interaktive-Multimedia-Appliances Interaktive Multimedia Appliances]<br>
-Phone: +49 6151 155-230<br>
-Contact person: [http://forge.universaal.org/gf/user/alexandermarinc/ Alexander Marinc]
-|}
