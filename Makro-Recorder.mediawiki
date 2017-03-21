@@ -7,6 +7,10 @@ This makes it possible to react on specific context events, e.g. whenever the us
 
 == Overview of functionality ==
 
+Note: you have to activate debugging mode:<br>
+In file rundir\confadmin\services\org.universAAL.mw.data.representation.properties<br>
+set org.universAAL.middleware.debugMode=true
+
 * '''Main window'''
 The main window is used to organize all saved patterns.
 
