@@ -5,8 +5,9 @@ The runtime tools need to run with the runtime platform (e.g. in the same OSGi C
 Tools ready for use:
 * [[Log Monitor]]
 * [[SPARQL Tester]]
+* [[Makro Recorder]]
 
 Tools currently not available:
 * [[universAAL control Center | uCC]]
-* [[Makro Recorder]]
+
 
