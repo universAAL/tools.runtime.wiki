@@ -1,4 +1,5 @@
 __TOC__
+
 == Role and benefits of this tool ==
 
 The function of the SPARQL tester is to enable an easy access to the CHe database. The tool is a simple Tab based GUI which enables the user to input SPARQL queries and view the output. 
