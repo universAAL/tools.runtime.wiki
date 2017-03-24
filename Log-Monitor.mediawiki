@@ -108,16 +108,20 @@ This view shows detailled information about
 The ontology view shows all ontologies that are registered at the local node. The focus here is on the structural information, i.e. classes and their properties. Therfore, not all information contained in the ontology is shown. To get the whole ontology, it is recommended to save the ontology (e.g. in XML/OWL format, or in Turtle format with the MessageContentSerializer of the middleware) and use an external tool.
 
 To simplify the browsing the ontologies in the left view are grouped in three categories:
-* Application ontologies: your ontology would show up here
-* universAAL Ontologies: the ontologies from the [https://github.com/universAAL/ontology Ontology Repository]
-* universAAL Middleware Ontologies: the ontologies from the [https://github.com/universAAL/middleware Middleware Repository] with the most basic information that is needed by the middleware to fulfill its purpose
+* Application ontologies:<br>your ontology would show up here
+* universAAL Ontologies:<br>the ontologies from the [https://github.com/universAAL/ontology Ontology Repository]
+* universAAL Middleware Ontologies:<br>the ontologies from the [https://github.com/universAAL/middleware Middleware Repository] with the most basic information that is needed by the middleware to fulfill its purpose
 
 [[LogMonitor_5.png]]
 
 === Message Flow ===
+This view shows all messages on the different buses. In horizontal direction, the registered bus members are shown, and in vertical direction are the different messages. Each message is shown with the time stamp, the bus members that are involved in the message (a big box denotes the origin of the message, a small box the receiver, an arrow indicates the direction), and an interpretation. For example, for a service request the interpretation is the service to be called, and for a context event the interpretation shows the triple (subject, predicate, object).
 
+A right-click opens a menu where you can show/hide individual bus members or complete buses. The scrollbar on the right is color coded and indicates when a message has occured on a certain bus.
 
 [[LogMonitor_6.png]]
+
+It is recommended that you re-use existing bus members. For example, if you have to send multiple context events, then you should create the DefaultContextPublisher only once for all the context events to publish. Otherwise, this view can get quite confusing.
 
 For this view to be shown correctly, the Log Monitor must run on the node that is the service bus coordinator.
 
