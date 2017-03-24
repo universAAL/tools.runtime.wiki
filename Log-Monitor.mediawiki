@@ -81,6 +81,22 @@ Therefore, this service provides the ''brightness'' and the ''location'' of a gi
 
 This additional information is available on demand by selecting one of the links, as shown in blue in the screenshot (to show or hide the information). All details can be shown/hidden by selecting the appropriate link directly below the overview table. The content of the results as shown in the right part of the window can be copied to the clipboard in HTML format and pasted in an external document editor. This way, it can be stored or shared with other developers.
 
+=== AAL Space ===
+This view shows detailled information about
+* the AAL Space
+* the peers (or nodes) of the Space<br>Please note, that the peer role (shown as 'coordinator' in the screenshot below) denotes the coordinator property of the discovery part, but not whether this node is the service bus coordinator
+* the modules of a peer
+* the bus members of a module<br>the bus members are shown with 3 types of information:
+** the bus: being either Service, Context, or UI
+** the bus member type: publisher, requester, responder, subscriber
+** an ID that is just an integer value inremented each time a new bus member registers at the bus
+* the registration parameters of a bus member
+
+[[LogMonitor_4a.png]]
+[[LogMonitor_4b.png]]
+[[LogMonitor_4c.png]]
+
+
 == Known remaining limitations and problems ==
 * Saving always saves all images and saving is very time-consuming
 * Currently, not all information about the service bus matchmaking is available, this depends very much on the log messages issued by the service bus and needs to be synchronized
