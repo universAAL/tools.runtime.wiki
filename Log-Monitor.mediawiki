@@ -7,8 +7,6 @@ The Log Monitor has three views to show
 # a visualization of RDF Graphs if such a graph is contained in a message
 # information about the service bus matchmaking
 
-Currently this tool is a standalone application. It will be investigated whether and how the tool should be integrated in Eclipse, e.g. providing an additional view in the debug perspective of Eclipse.
-
 === Log messages ===
 The main view shows all log messages that are issued using the universAAL logging mechanism. The upper part of the window shows message information in a tabular format, i.e.:
 * the time of the message
