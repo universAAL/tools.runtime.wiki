@@ -117,7 +117,7 @@ To simplify the browsing the ontologies in the left view are grouped in three ca
 === Message Flow ===
 This view shows all messages on the different buses. In horizontal direction, the registered bus members are shown, and in vertical direction are the different messages. Each message is shown with the time stamp, the bus members that are involved in the message (a big box denotes the origin of the message, a small box the receiver, an arrow indicates the direction), and an interpretation. For example, for a service request the interpretation is the service to be called, and for a context event the interpretation shows the triple (subject, predicate, object).
 
-A right-click opens a menu where you can show/hide individual bus members or complete buses. A double click on a service request opens the appropriate matchmaking result in the ''service bus matchmaking'' view. The scrollbar on the right is color coded and indicates when a message has occured on a certain bus. Each bus has a certain color, that is also used for the vertical lines below each bus member
+A right-click opens a menu where you can show/hide individual bus members or complete buses. A double click on a service request opens the appropriate matchmaking result in the ''service bus matchmaking'' view. The scrollbar on the right is color coded and indicates when a message has occured on a certain bus. Each bus has a certain color, that is also used in the main view.
 
 [[LogMonitor_6.png]]
 
