@@ -81,6 +81,8 @@ Therefore, this service provides the ''brightness'' and the ''location'' of a gi
 
 This additional information is available on demand by selecting one of the links, as shown in blue in the screenshot (to show or hide the information). All details can be shown/hidden by selecting the appropriate link directly below the overview table. The content of the results as shown in the right part of the window can be copied to the clipboard in HTML format and pasted in an external document editor. This way, it can be stored or shared with other developers.
 
+For this view to be shown correctly, the Log Monitor must run on the node that is the service bus coordinator.
+
 === AAL Space ===
 This view shows detailled information about
 * the AAL Space
@@ -101,6 +103,23 @@ This view shows detailled information about
 [[LogMonitor_4a.png]]
 [[LogMonitor_4b.png]]
 [[LogMonitor_4c.png]]
+
+=== Ontologies ===
+The ontology view shows all ontologies that are registered at the local node. The focus here is on the structural information, i.e. classes and their properties. Therfore, not all information contained in the ontology is shown. To get the whole ontology, it is recommended to save the ontology (e.g. in XML/OWL format, or in Turtle format with the MessageContentSerializer of the middleware) and use an external tool.
+
+To simplify the browsing the ontologies in the left view are grouped in three categories:
+* Application ontologies: your ontology would show up here
+* universAAL Ontologies: the ontologies from the [https://github.com/universAAL/ontology Ontology Repository]
+* universAAL Middleware Ontologies: the ontologies from the [https://github.com/universAAL/middleware Middleware Repository] with the most basic information that is needed by the middleware to fulfill its purpose
+
+[[LogMonitor_5.png]]
+
+=== Message Flow ===
+
+
+[[LogMonitor_6.png]]
+
+For this view to be shown correctly, the Log Monitor must run on the node that is the service bus coordinator.
 
 
 == Known remaining limitations and problems ==
