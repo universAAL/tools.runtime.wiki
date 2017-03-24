@@ -18,13 +18,13 @@ The Profile Editor is one of the additional tools supporting the deployer in his
 The following gallery gives an impression of its look and feel:
 
  <gallery>
- https://raw.githubusercontent.com/wiki/universAAL/tools/AddNewHardware.JPG|Add new hardware to the CHE.
- https://raw.githubusercontent.com/wiki/universAAL/tools/OverviewHardware.JPG|Brows, edit and delete hardware from the CHE.
- https://raw.githubusercontent.com/wiki/universAAL/tools/AddNewPerson.JPG|Add new persons to the CHE.
- https://raw.githubusercontent.com/wiki/universAAL/tools/OverviewPersons.JPG|Brows, edit and delete persons from the CHE.
+ AddNewHardware.JPG|Add new hardware to the CHE.
+ OverviewHardware.JPG|Brows, edit and delete hardware from the CHE.
+ AddNewPerson.JPG|Add new persons to the CHE.
+ OverviewPersons.JPG|Brows, edit and delete persons from the CHE.
  </gallery>
 
-[[https://raw.githubusercontent.com/wiki/universAAL/tools/OntologyUML.jpg|right|thumb|400px|Current ontology model UML diagram]]
+[[OntologyUML.jpg|right|thumb|400px|Current ontology model UML diagram]]
 
 
 The view is directly generated and based on the ontology model. Every profile has at least one ontology object that is represented by the class OntologyInstance. Every Instance could have several SubProfiles. Each SubProfile contains elemental data types that are represented by the SimpleObject class. Possible data types are listed below with their representation in the GUI:

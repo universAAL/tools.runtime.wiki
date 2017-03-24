@@ -15,9 +15,9 @@ This plug-in component can present the uStore to the deployer be a build-in brow
 The following gallery gives an impression of its look and feel:
 
  <gallery>
- https://raw.githubusercontent.com/wiki/universAAL/tools/Screenshot_ucc.png|build-in browser.
- https://raw.githubusercontent.com/wiki/universAAL/tools/Promo_mainview_2.png|special API based view.
- https://raw.githubusercontent.com/wiki/universAAL/tools/Promo_popup_view.png|special API based view - one service.
+ Screenshot_ucc.png|build-in browser.
+ Promo_mainview_2.png|special API based view.
+ Promo_popup_view.png|special API based view - one service.
  </gallery>
 
 == Installation guide ==

@@ -24,7 +24,7 @@ When an entry of this table is selected, the message is shown in the lower part 
 
 The following screenshot shows an example of this view.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_LogMonitor_LogMessages.png|900px]]
+[[Tool_LogMonitor_LogMessages.png|900px]]
 
 === RDF Graph Visualization ===
 According to the Design Decisions of the middleware and, especially, the Basic Data Representation Model, all messages exchanged over the buses are modeled in RDF/OWL. Thus, most information in the universAAL platform is represented in a data structure of classes derived from Resource. The visualisation should help developers to easily understand the structure of that data. The following Figure shows a screenshot of this visualization. At the left side of the window, the messages are added as they arrive with the time of the log entry occurrence, the name of the class and the method that has issued the log entry, and the actual message. Additionally, the Log Monitor tries to give a short interpretation of the RDF message for some well-known resources, e.g. a ServiceRequest for calling a service that implements the controlledLamps method of the Lighting ontology (the first line in the Figure)
@@ -37,12 +37,12 @@ At the right side of the window, the RDF graph is shown with:
 
 When clicking on a Resource, the Resource and all of its properties are shown in bold. Right-Click allows saving all graphs as .png-files. This functionality provides short names for the individual files (the time and the top resource, e.g, “2011-5-16 15-6-7.527_ServiceRealization.png”) and a text file with additional information according to the entries shown in the table on the left side of the window.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_RDFVis_Screenshot.png|900px]]
+[[Tool_RDFVis_Screenshot.png|900px]]
 
 === Service Bus Matchmaking ===
 Since the service matchmaking is done completely by the service bus it is sometimes not obvious why a certain service request does not match. Therefore, some trace log messages have been added to the service bus that are evaluated and shown by Log Monitor. The following screenshot shows an example of this view. On the left side, all service requests are listed together with the overall result of the matchmaking. On the right side, detailled information are given for a certain service request.
 
-[[https://raw.githubusercontent.com/wiki/universAAL/tools/Tool_LogMonitor_ServiceMatchmaking.png|900px]]
+[[Tool_LogMonitor_ServiceMatchmaking.png|900px]]
 
 The results of the matchmaking process starts with the overall result and a short overview in tabular format. This table lists all registered service profiles that have been considered in the matchmaking process and lists (1) the result of matching the service request with this service profile, (2) if the matching was not successfull, the reason why the request does not match the profile (one of ''input'', ''output'', ''effect''), and (3) the URI of the profile.
 

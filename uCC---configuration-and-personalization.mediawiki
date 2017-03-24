@@ -70,12 +70,12 @@ For running the uCC you have to install first of all the middleware, like it is 
 and change with the <code>cd</code> command to the directory where you have your parent pom of your ontology projects (see below):
 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/ontology.png]]</center>
+<center>[[ontology.png]]</center>
 
 
 and than type in <code>mvn install -DskipTests</code>. Now your ontologies should build to your local maven repository. How to invoke the command see the screenshot below:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/mvn.png]]</center>
+<center>[[mvn.png]]</center>
 
 The last thing to install on your .m2 repository is the uCC, like described the steps before. 
 
@@ -87,7 +87,7 @@ The next step is, to download the karaf distribution according to your operating
 
 Now it is time to start the uCC. To do this, you can open your karaf folder and go to the '''bin''' directory. There you have to click the karaf.bat to start the karaf console. The console should look like this (See screen below):
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/karaf_console.png|600px]]</center>
+<center>[[karaf_console.png|600px]]</center>
 
 You are now just two steps away from running uCC. Type into console:
 
@@ -100,12 +100,12 @@ Note: Please keep the order of the installation commands, because the profiling 
 The features will be installed now. Until this happens you have to wait a while. First starts the middleware, than the profilingserver and last but not least the uCC. The installation of the features is -depending on your system- a more or less lasting task. Your console should at least look like this:
 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/successConsole.png|600px]]</center>
+<center>[[successConsole.png|600px]]</center>
 
 
 Finally you can open your browser, which supports html5 and type into the url field: [http://localhost:8080/ucc http://localhost:8080/ucc]. If everything was successfully done, you should see the next screen on your browser:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/ucc.png|600px]]</center>
+<center>[[ucc.png|600px]]</center>
 
 Congratulation, you have done it! :) Now you can create a account and login to uCC.
 
@@ -125,43 +125,43 @@ As an deployer you login the uCC.
 
 To create a account you only need to click the "Create Account"-button next to the "SignIn"-button. The view below opens:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/createAccount.png|600px]]</center>
+<center>[[createAccount.png|600px]]</center>
 
 You have now the possibility to login in into uCC.
 
 Now the deployer can open the main menu in the top left corner and choose to purchase a service from the ustore or install a local downloaded AAL service from uStore.
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/toolswin.png|600px]]</center>
+<center>[[toolswin.png|600px]]</center>
 
 The deployer can choose for the local installation the AAL service with the help of a file explorer (see screen below):
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/filechooser.png|600px]]</center>
+<center>[[filechooser.png|600px]]</center>
 
 Now the installation process begins. In the next screen you can see the license agreement, which has to be accepted for the installation of a AAL service.
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/localinstall.png|600px]]</center>
+<center>[[localinstall.png|600px]]</center>
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/License_sreen.png|600px]]</center>
+<center>[[License_sreen.png|600px]]</center>
 
 The installation steps follow after the chosen service is downloaded.
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config2.png|600px]]</center>
+<center>[[Config2.png|600px]]</center>
 
 As an deployer you open the configurator. Then you need to choose the universAAL use case which you want to configure. After this you will see a screen with information about the configuration of the use case and all configuration instances. Now you are able to create a new configuration instance, to edit one or to delete. If you create a new or edit one a new window will open and show you the configuration options. At least you need to fill in the ones with a red star, the other ones are optional. If you finished the process of editing the configuration options, click the save button or press ctrl-s. Now a new window appears which ask you for more information about how to save the configuration instance.
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config3.png|600px]]</center>
+<center>[[Config3.png|600px]]</center>
 
 Enter an unique id or an id of a configuration instance which should be replaced and check whether this is a primary or fallback configuration. Then save the configuration instance and close the window.
 Now you have finished the configuration process, the use case will use the first primary configuration which it could find, but this configuration instance selection could be changed in the future.
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/Config4.png|600px]]</center>
+<center>[[Config4.png|600px]]</center>
 
 == Developer guide ==
 
 The developer guide gives a short overview about the usage of the uCC in eclipse and how to extend it.
 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/uCC_Class_Model.png|600px|uCC: UML overview]]</center>
+<center>[[uCC_Class_Model.png|600px|uCC: UML overview]]</center>
 
 === Installation guide ===
 
@@ -173,7 +173,7 @@ You have also to install the Karaf OSGI Container, which you can find [http://fo
 Download the zip or tar.gz (dependant on your OS) package and unzip it to your local device. After you have unzipped your karaf folder, you can go into the karaf directory to bin folder and click the karaf.bat.
 Now the karaf OSGI Container is installed on your system. In the karaf folder you can see some directories:
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/karaf_dir_content.png|600px]]</center>
+<center>[[karaf_dir_content.png|600px]]</center>
 
 For the moment you do not need to know, what the directories are for, but further below some directories will shortly mentioned.
 
@@ -181,7 +181,7 @@ After the successfully installation of Middleware and Karaf on your system, you 
 
 Note: You have also the possibility to install the uCC bundles without Eclipse in your local Mavenrepository. To do this, you have to execute the mvn install command for the poms of the uCC bundles. For further information refer to http://maven.apache.org/guides/getting-started/index.html
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/maveninstall.png|600px]]</center>
+<center>[[maveninstall.png|600px]]</center>
 
 If all bundles are successfully installed into Maven repository, you can switch to the karaf root directory.
 
@@ -224,7 +224,7 @@ Now you are signed in and should configure the uCC, what will be described below
 Click the button with the manikin (on the upper right side) to set information for ustore access. The preferences window, which we mentioned above opens. You can also select there your preferred language. There are actually two languages supported: German and English. Shown in the next screenshot.
 
 
-<center>[[https://raw.githubusercontent.com/wiki/universAAL/tools/configView.png|600px]]</center>
+<center>[[configView.png|600px]]</center>
 
 
 After you have inserted your data into the textfields and have selected your language you can save it by pressing the Save Button on the lower right side. To close this panel you can press the little x on the upper right corner, but it automatically closes after pressing the save button. The values you inserted will be saved in a local database and are available on every use of uCC.
