@@ -88,9 +88,15 @@ This view shows detailled information about
 * the modules of a peer
 * the bus members of a module<br>the bus members are shown with 3 types of information:
 ** the bus: being either Service, Context, or UI
-** the bus member type: publisher, requester, responder, subscriber
+** the bus member type: publisher, requester, responder, subscriber<br>with the following correspondences:
+*** Service requester: class ServiceCaller
+*** Service responder: class ServiceCallee
+*** Context publisher: class ContextPublisher
+*** Context subscriber: class ContextSubscriber
+*** UI requester: class UICaller
+*** UI responder: class UIHandler
 ** an ID that is just an integer value inremented each time a new bus member registers at the bus
-* the registration parameters of a bus member
+* the registration parameters of a bus member<br>are shown in a way as known from the ''service bus matchmaking'' view
 
 [[LogMonitor_4a.png]]
 [[LogMonitor_4b.png]]
