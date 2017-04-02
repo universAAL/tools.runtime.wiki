@@ -9,10 +9,7 @@ Besides applications, the other approach to extend the uCC is writing plug-ins f
 Currently there do not exist an "easy" to install the uCC. Instead multiple steps are required.
 
 === Prerequisites ===
-
-Before installing the uCC some prerequisites are required, involving installing the middleware and ontologies project. First download the uAAL Middleware from [https://github.com/universAAL/middleware GIT]. Open the command window / console and switch to trunk/pom. Type <code>mvn install -DskipTests</code> to install the middleware into your local maven repository. When finished, to the same for ontologies. To do that, download [https://github.com/universAAL/ontology the code], switch to trunk/ont.pom and execute <code>mvn install -DskipTests</code>. <br>
-
-Also you need to download the Karaf OSGi runtime. Therefore checkout the [https://github.com/universAAL/distro.karaf karaf.distros folder] from SVN. After you have downloaded and unpacked the distribution on your device you have to copy also the [https://github.com/universAAL/tools/tree/master/uCC/uccDB uccDB] directory with it's xml files into the karaf folder.
+Copy the [https://github.com/universAAL/tools/tree/master/uCC/uccDB uccDB] directory with it's xml files into the karaf folder.
 
 === uCC Installation ===
 Now you can begin with the actual installation of the uCC. Checkout the [https://github.com/universAAL/tools/tree/master/uCC uCC code] from SVN and install it to your local repository. Therefore go to ucc.pom subfolder and execute <code>mvn install -DskipTests</code> again.
