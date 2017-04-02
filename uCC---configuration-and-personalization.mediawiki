@@ -17,33 +17,7 @@ This tool focuses on deployers (case manager, technician) and partly the end use
 It is not mandatory, but recommended. The uCC should be delivered with universAAL middleware.
 
 == Overview of uCC ==
-
-The uCC was designed, developed and evaluated in four iterations according the reference model and architecture. On the concrete architecture level three versions were developed in this project: 
-
-{| border="1" cellpadding="4" 
-|-
-| Version
-| Link to Page 
-| Aligned to Iteration No. from RM
-|- 
-| Android
-| [http://forge.universaal.org/wiki/UCC_Android click here]
-| 1
-|-
-| Jambi
-| [http://forge.universaal.org/wiki/UCC_Jambi click here]
-| 2
-|-
-| Extended Jambi
-| [http://forge.universaal.org/wiki/UCC_Jambi click here]
-| 3
-|-
-| Vaadin
-| this page
-| 4
-|}
-
-This page focuses on the latest version of the uCC and its functionality. It mainly documents the technical background of the implementation for developers and usage for the tool suite for deployers.
+This page mainly documents the technical background of the implementation for developers and usage for the tool suite for deployers.
 Before going deeper into these topics let’s briefly introduce the core components for the AAL service integration are:
 * Installation
 * Customization
@@ -66,24 +40,7 @@ Also, you can get a first impression about the abilities and the usage of the uC
 This section gives an overview about the basic installation of the uCC on top of the middleware and afterwards shows how to use it.
 
 === Installation guide ===
-For running the uCC you have to install first of all the middleware, like it is described in [http://forge.universaal.org/wiki/middleware:MW2.0_Building_Block Middleware2.0]. You also have to install the universAAL ontologies. For this you have to download the ontologies from the [http://forge.universaal.org/gf/project/ontologies/scmsvn/ SVN] and build them to your local .m2 repository. To do this open your console
-and change with the <code>cd</code> command to the directory where you have your parent pom of your ontology projects (see below):
-
-
-<center>[[ontology.png]]</center>
-
-
-and than type in <code>mvn install -DskipTests</code>. Now your ontologies should build to your local maven repository. How to invoke the command see the screenshot below:
-
-<center>[[mvn.png]]</center>
-
-The last thing to install on your .m2 repository is the uCC, like described the steps before. 
-
-* SVN checkout of [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC uCC]
-
-* <code>mvn install -DskipTests</code> to uCC parent pom
-
-The next step is, to download the karaf distribution according to your operating system. There are two distributions, one for Windows OS and one for Linux OS. You can find the distributions under [http://forge.universaal.org/gf/project/support/scmsvn/trunk/karaf.distros Karaf Distributions].  After you have downloaded and unpacked the distribution on your device you have to copy also the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC/uccDB uccDB] directory with its xml files into the karaf folder. 
+Copy the [http://forge.universaal.org/gf/project/uaaltools/scmsvn/trunk/uCC/uccDB uccDB] directory with its xml files into the karaf folder. 
 
 Now it is time to start the uCC. To do this, you can open your karaf folder and go to the '''bin''' directory. There you have to click the karaf.bat to start the karaf console. The console should look like this (See screen below):
 
