@@ -6,7 +6,7 @@ The Log Monitor has multiple views to show
 # all log messages in tabular format
 # a visualization of RDF Graphs if such a graph is contained in a message
 # information about the service bus matchmaking
-# information about the AAL Space, its peers, modules, and the bus members
+# information about the uSpace, its peers, modules, and the bus members
 # ontologies registered on the peer
 # the flow of messages between bus members
 
@@ -83,9 +83,9 @@ This additional information is available on demand by selecting one of the links
 
 For this view to be shown correctly, the Log Monitor must run on the node that is the service bus coordinator.
 
-=== AAL Space ===
+=== uSpace ===
 This view shows detailled information about
-* the AAL Space
+* the uSpace
 * the peers (or nodes) of the Space<br>Please note, that the peer role (shown as 'coordinator' in the screenshot below) denotes the coordinator property of the discovery part, but not whether this node is the service bus coordinator
 * the modules of a peer
 * the bus members of a module<br>the bus members are shown with 3 types of information:

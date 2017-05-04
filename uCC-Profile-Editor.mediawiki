@@ -40,12 +40,12 @@ The view is directly generated and based on the ontology model. Every profile ha
 For a structure of the ontology model see the figure on the right. It is based on the ontology (ont.profile) described here: [http://forge.universaal.org/wiki/ontologies:Home].
 
 ==Developers View to the Profile Editors==
-If a developer wants to use his own ontology for example for the profile of a user, he has first to support or generate instances of the user ontology. The ontologies in universAAL are very generic, so the developer has a great degree of freedom to generate his instances. The following example shows how to generate a user instance for the aal space.
+If a developer wants to use his own ontology for example for the profile of a user, he has first to support or generate instances of the user ontology. The ontologies in universAAL are very generic, so the developer has a great degree of freedom to generate his instances. The following example shows how to generate a user instance for the uSpace.
 
 <code>
 //The url of the given user domain. Has to be used for all user instances in the userspace.
 
-public static final String USER_SPACE = "urn:org.universAAL.aal_space:user_env#";
+public static final String USER_SPACE = "urn:org.universAAL.uSpace:user_env#";
 
 
 User tec = new User(USER_SPACE + "Technician");
@@ -76,7 +76,7 @@ tec.getUserProfile().setSubProfile(sub);
 </code>
 
 
-Then he has to store this generated instances with the help of the ucc.profile.agent to the Context History Entrepot (CHE). Now the user instances are available in the aal space of the enduser. The following example shows, how to use the ucc.profile.agent:
+Then he has to store this generated instances with the help of the ucc.profile.agent to the Context History Entrepot (CHE). Now the user instances are available in the uSpace of the enduser. The following example shows, how to use the ucc.profile.agent:
 
 
 <code>
@@ -95,7 +95,7 @@ pAgent.addUser(tec);
 User user = pAgent.getUser(USER_SPACE+"Technician");
 
 
-//Get all user in aal space
+//Get all user in uSpace
 
 List<User> users = pAgent.getAllUsers();
 

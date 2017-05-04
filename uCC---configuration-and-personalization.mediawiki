@@ -2,7 +2,7 @@ __TOC__
 == Role and benefits of this tool ==
 
 * '''Why use this tool?'''
-This tool suite (called universAAL Control Center (uCC)) supports an easy integration of uAAL services provided by the uStore into the AAL space and its different nodes. The integration support is split into three parts: installation, customization and maintenance.
+This tool suite (called universAAL Control Center (uCC)) supports an easy integration of uAAL services provided by the uStore into the uSpace and its different nodes. The integration support is split into three parts: installation, customization and maintenance.
 
 * '''Benefit compared to absence of tool'''
 The most important point is, that the uCC reduces the time and the complexity of the integration process for new uAAL services. By using uCC every AAL service integration step is assisted. <br>
